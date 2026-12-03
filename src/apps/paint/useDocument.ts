@@ -25,7 +25,7 @@ export interface PaintDocument {
   revision: number;
   /** The latest revision, readable right after a change (before React re-renders). */
   getRevision: () => number;
-  canvasRef: RefObject<HTMLCanvasElement>;
+  canvasRef: RefObject<HTMLCanvasElement | null>;
   /** Shows the buffer on the canvas on the next frame. */
   redraw: () => void;
   /** A change finished; `before` is the image it started from. */

@@ -151,6 +151,8 @@ test("the games' own buttons are finger-sized on a phone @phone", async ({
 
   await openAppTouch(page, 'Desktop Wrecker');
   const tools = page.getByRole('toolbar', { name: 'Wrecking tools' });
+  // The overlay is lazy: tap only once it is there, or the tap lands on the desktop.
+  await expect(tools).toBeVisible();
   const vw = page.viewportSize()!;
   await page.touchscreen.tap(vw.width * 0.3, vw.height * 0.5);
   await expect(tools.getByRole('button', { name: 'Reset (R)' })).toBeVisible();

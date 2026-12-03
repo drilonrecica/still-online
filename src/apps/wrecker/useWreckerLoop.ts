@@ -1,13 +1,7 @@
 // Drives the engine from requestAnimationFrame: paints new marks onto the damage canvas, plays
 // sounds, redraws particles and the cursor. Paused while the tab is hidden. Without a 2D context
 // (jsdom) the engine still runs, nothing is drawn.
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  type MutableRefObject,
-  type RefObject,
-} from 'react';
+import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
 import { playSound } from '@/os/sound';
 import { drawCursor } from './cursors';
 import type { Mark } from './damage';
@@ -54,7 +48,7 @@ function fit(
 export function useWreckerLoop(
   damageRef: RefObject<HTMLCanvasElement | null>,
   fxRef: RefObject<HTMLCanvasElement | null>,
-  engineRef: MutableRefObject<Engine>,
+  engineRef: RefObject<Engine>,
   opts: LoopOptions,
 ): void {
   const optsRef = useRef(opts);

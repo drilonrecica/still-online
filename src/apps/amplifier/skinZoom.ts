@@ -47,7 +47,7 @@ export interface SkinFit {
 
 /** Fits the skin to the element's parent while `enabled`; null otherwise (the desktop). */
 export function useSkinFit(
-  ref: RefObject<HTMLElement>,
+  ref: RefObject<HTMLElement | null>,
   enabled: boolean,
   panels: SkinPanels,
 ): SkinFit | null {

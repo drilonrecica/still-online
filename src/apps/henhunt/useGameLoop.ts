@@ -1,12 +1,6 @@
 // Drives a Hen Hunt `Game` with a fixed-timestep requestAnimationFrame loop and draws it,
 // letterboxed into the canvas at device resolution. Without canvas 2D it steps but doesn't draw.
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  type MutableRefObject,
-  type RefObject,
-} from 'react';
+import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
 import { drawFrame } from './draw';
 import { VIEW_H, VIEW_W } from './layout';
 import { buildScenery, type Scenery } from './scene';
@@ -47,7 +41,7 @@ export interface LoopOptions {
 
 export function useGameLoop(
   canvasRef: RefObject<HTMLCanvasElement | null>,
-  gameRef: MutableRefObject<Game>,
+  gameRef: RefObject<Game>,
   opts: LoopOptions,
 ): void {
   const optsRef = useRef(opts);

@@ -1,12 +1,6 @@
 // Drives a Star Pinball `Game` at the fixed physics step from requestAnimationFrame and draws
 // it, letterboxed into the canvas at device resolution. Without canvas 2D it steps but doesn't draw.
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  type MutableRefObject,
-  type RefObject,
-} from 'react';
+import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
 import { getLocale } from '@/i18n/t';
 import type { Locale } from '@/i18n/types';
 import { buildBackdrop } from './backdrop';
@@ -50,7 +44,7 @@ export interface LoopOptions {
 
 export function useLoop(
   canvasRef: RefObject<HTMLCanvasElement | null>,
-  gameRef: MutableRefObject<Game>,
+  gameRef: RefObject<Game>,
   opts: LoopOptions,
 ): void {
   const optsRef = useRef(opts);

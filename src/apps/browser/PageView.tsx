@@ -11,7 +11,7 @@ import styles from './Browser.module.css';
 import { fitZoom } from './zoom';
 
 export interface PageViewProps {
-  viewportRef: RefObject<HTMLDivElement>;
+  viewportRef: RefObject<HTMLDivElement | null>;
   /** Lay the page out at the 800 px virtual width (a phone). */
   virtual: boolean;
   /** Scale it to fit (Fit to screen); only with `virtual`. */

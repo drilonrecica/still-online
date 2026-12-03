@@ -14,7 +14,7 @@ export interface PaintCanvasProps {
   tool: ToolId;
   zoom: Zoom;
   /** The work area (Paint measures it for a new picture on a phone). */
-  areaRef?: RefObject<HTMLDivElement>;
+  areaRef?: RefObject<HTMLDivElement | null>;
 }
 
 const box = (r: Rect, zoom: Zoom) => ({

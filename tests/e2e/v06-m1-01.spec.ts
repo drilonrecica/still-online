@@ -54,12 +54,12 @@ async function checkAndClear(page: Page, label: string) {
     const box = await frame.boundingBox({ timeout: 1000 }).catch(() => null);
     if (!box) continue;
     expectFills(box, work);
-    if (await page.locator('[data-wrecker]').count()) {
+    if ((await frame.getAttribute('aria-label')) === 'Desktop Wrecker') {
       // Desktop Wrecker's overlay covers everything; its touch exit is M3-01. It is lazy, and
       // under load an Escape can land before its key listener exists: press until it is gone.
       await expect(async () => {
         await page.keyboard.press('Escape');
-        await expect(page.locator('[data-wrecker]')).toHaveCount(0, {
+        await expect(frame).toBeHidden({
           timeout: 500,
         });
       }).toPass({ timeout: 10_000 });
