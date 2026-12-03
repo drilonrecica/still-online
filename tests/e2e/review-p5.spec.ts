@@ -75,7 +75,7 @@ test('P5 gate: Paint, Booth fallback, skins, EQ, windowshade @review', async ({
     await amp.getByRole('button', { name: /^Skin:/ }).click();
   }
   await amp.getByRole('button', { name: /^Skin:/ }).click(); // metal -> neon
-  await amp.getByRole('button', { name: 'Equalizer', exact: true }).click();
+  await amp.getByRole('button', { name: 'Equalizer, EQ', exact: true }).click();
   await amp
     .getByTestId('equalizer')
     .getByLabel('Presets')

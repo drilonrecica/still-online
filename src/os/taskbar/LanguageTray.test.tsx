@@ -10,7 +10,7 @@ describe('LanguageTray', () => {
   it('shows EN with an English label', () => {
     render(<LanguageTray />);
     const badge = screen.getByRole('button', {
-      name: 'Input language: English',
+      name: 'Input language: English, EN',
     });
     expect(badge).toHaveTextContent('EN');
   });
@@ -31,7 +31,7 @@ describe('LanguageTray', () => {
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
     const badge = screen.getByTestId('tray-language');
     expect(badge).toHaveTextContent('DE');
-    expect(badge).toHaveAccessibleName('Eingabesprache: Deutsch');
+    expect(badge).toHaveAccessibleName('Eingabesprache: Deutsch, DE');
   });
 
   it('Escape and outside click close the menu', async () => {

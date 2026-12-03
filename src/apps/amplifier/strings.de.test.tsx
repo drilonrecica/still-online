@@ -42,13 +42,13 @@ describe('Amplifier in German', () => {
     expect(screen.getByRole('button', { name: 'Wiedergabe' })).toBeVisible();
     expect(screen.getByRole('button', { name: 'Stopp' })).toBeVisible();
     expect(
-      screen.getByRole('button', { name: 'Zufallswiedergabe' }),
+      screen.getByRole('button', { name: 'Zufallswiedergabe, ZUF' }),
     ).toBeVisible();
     expect(
-      screen.getByRole('button', { name: 'Wiederholen: aus' }),
+      screen.getByRole('button', { name: 'Wiederholen: aus, WDH' }),
     ).toBeVisible();
     expect(
-      screen.getByRole('button', { name: 'Skin: Gebürstetes Metall' }),
+      screen.getByRole('button', { name: 'Skin: Gebürstetes Metall, SKN' }),
     ).toBeVisible();
     expect(screen.getByText('WDH')).toBeVisible();
     expect(screen.getByText('PAUSE')).toBeInTheDocument();
@@ -57,7 +57,7 @@ describe('Amplifier in German', () => {
   it('localizes the equalizer, playlist menus and Burn CD dialog', async () => {
     const user = userEvent.setup();
     render(<Amplifier windowId="w1" props={{}} />);
-    await user.click(screen.getByRole('button', { name: 'Equalizer' }));
+    await user.click(screen.getByRole('button', { name: 'Equalizer, EQ' }));
     expect(screen.getByRole('button', { name: 'Equalizer ein' })).toBeVisible();
     expect(
       screen.getByRole('combobox', { name: 'Voreinstellungen' }),
@@ -67,7 +67,9 @@ describe('Amplifier in German', () => {
       screen.getByRole('option', { name: 'Bass-Boost' }),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Wiedergabeliste' }));
+    await user.click(
+      screen.getByRole('button', { name: 'Wiedergabeliste, WL' }),
+    );
     expect(screen.getByText('1 Titel / 3:07')).toBeVisible();
     await user.click(screen.getByRole('button', { name: /MEHR/ }));
     await user.click(screen.getByRole('menuitem', { name: 'CD brennen…' }));

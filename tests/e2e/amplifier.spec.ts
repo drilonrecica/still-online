@@ -147,7 +147,7 @@ test('amplifier equalizer: panel grows the window, preset applies and persists',
   await expect(amp).toBeVisible();
   const before = (await amp.boundingBox())?.height ?? 0;
 
-  await amp.getByRole('button', { name: 'Equalizer', exact: true }).click();
+  await amp.getByRole('button', { name: 'Equalizer, EQ', exact: true }).click();
   const eq = amp.getByTestId('equalizer');
   await expect(eq).toBeVisible();
   await expect

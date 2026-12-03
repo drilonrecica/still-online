@@ -49,12 +49,19 @@ async function checkAndClear(page: Page, label: string) {
   await expect(frames.first(), label).toBeVisible();
   const work = await workArea(page);
   while ((await frames.count()) > 0) {
-    const id = await frames.first().getAttribute('data-window-id');
+    const id = await frames
+      .first()
+      .getAttribute('data-window-id', { timeout: 1000 })
+      .catch(() => null);
+    if (id === null) continue;
     const frame = page.locator(`[data-window-id="${id}"]`);
     const box = await frame.boundingBox({ timeout: 1000 }).catch(() => null);
-    if (!box) continue;
+    const name = await frame
+      .getAttribute('aria-label', { timeout: 1000 })
+      .catch(() => null);
+    if (!box || name === null) continue;
     expectFills(box, work);
-    if ((await frame.getAttribute('aria-label')) === 'Desktop Wrecker') {
+    if (name === 'Desktop Wrecker') {
       // Desktop Wrecker's overlay covers everything; its touch exit is M3-01. It is lazy, and
       // under load an Escape can land before its key listener exists: press until it is gone.
       await expect(async () => {

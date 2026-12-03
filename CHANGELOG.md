@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Security
+
+- Patched every open Dependabot alert: cross-spawn 7.1.2, undici 8.14.0, vite, and minimatch 11.0.10.
+
+### Changed
+
+- Upgraded to React 19, Vite 8 (with @vitejs/plugin-react 6), jsdom 31, @testing-library/jest-dom 8, @types/node 26 and @axe-core/playwright 4.14.
+
+### Fixed
+
+- The tray's language badge and Amplifier's LCD controls (time, SHUF, REP, EQ, PL, SKN) now have names that include the text they show, so voice-control users can say what they see.
+
 ## [1.0.0] - 2026-11-26
 
 The first stable release. It consolidates everything shipped as v0.1 through v0.6.1 (October 2026): the app is live at <https://drilonrecica.github.io/still-online/> and the content, the two languages and the touch support have settled. Per-milestone notes are in [docs/release-notes-\*.md](docs/).

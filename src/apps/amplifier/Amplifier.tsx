@@ -36,6 +36,9 @@ export const SHADE_HEIGHT = 14;
 const SEEK_STEP = 5;
 const VOLUME_STEP = 0.05;
 
+/** A control's name ends with what the LCD shows, so voice users can say what they see. */
+const withShown = (name: string, shown: string) => `${name}, ${shown}`;
+
 export default function Amplifier({ windowId }: AppComponentProps) {
   const t = useT();
   const drag = useWindowDrag(windowId);
@@ -95,6 +98,10 @@ export default function Amplifier({ windowId }: AppComponentProps) {
     ? -Math.max(0, s.duration - s.currentTime)
     : s.currentTime;
   const timeText = (shown < 0 ? '-' : '') + formatTime(Math.abs(shown));
+  const repeatShort =
+    s.repeat === 'one'
+      ? t('amplifier.shortRepeatOne')
+      : t('amplifier.shortRepeat');
 
   function onKeyDown(e: KeyboardEvent<HTMLElement>) {
     // Let focused buttons/sliders keep their own Space/arrow behaviour.
@@ -263,11 +270,12 @@ export default function Amplifier({ windowId }: AppComponentProps) {
               <button
                 type="button"
                 className={styles.time}
-                aria-label={
+                aria-label={withShown(
                   remaining
                     ? t('amplifier.timeRemaining')
-                    : t('amplifier.timeElapsed')
-                }
+                    : t('amplifier.timeElapsed'),
+                  timeText,
+                )}
                 onClick={() => setRemaining((r) => !r)}
               >
                 {timeText}
@@ -357,7 +365,10 @@ export default function Amplifier({ windowId }: AppComponentProps) {
             <button
               type="button"
               className={styles.toggle}
-              aria-label={t('amplifier.shuffle')}
+              aria-label={withShown(
+                t('amplifier.shuffle'),
+                t('amplifier.shortShuffle'),
+              )}
               aria-pressed={s.shuffle}
               onClick={s.toggleShuffle}
             >
@@ -366,18 +377,22 @@ export default function Amplifier({ windowId }: AppComponentProps) {
             <button
               type="button"
               className={styles.toggle}
-              aria-label={t(`amplifier.repeat.${s.repeat}`)}
+              aria-label={withShown(
+                t(`amplifier.repeat.${s.repeat}`),
+                repeatShort,
+              )}
               aria-pressed={s.repeat !== 'off'}
               onClick={s.cycleRepeat}
             >
-              {s.repeat === 'one'
-                ? t('amplifier.shortRepeatOne')
-                : t('amplifier.shortRepeat')}
+              {repeatShort}
             </button>
             <button
               type="button"
               className={styles.toggle}
-              aria-label={t('amplifier.equalizer')}
+              aria-label={withShown(
+                t('amplifier.equalizer'),
+                t('amplifier.shortEq'),
+              )}
               aria-pressed={showEq}
               onClick={toggleEqPanel}
             >
@@ -386,7 +401,10 @@ export default function Amplifier({ windowId }: AppComponentProps) {
             <button
               type="button"
               className={styles.toggle}
-              aria-label={t('amplifier.playlist')}
+              aria-label={withShown(
+                t('amplifier.playlist'),
+                t('amplifier.shortPlaylist'),
+              )}
               aria-pressed={showPlaylist}
               onClick={togglePlaylist}
             >
@@ -395,9 +413,12 @@ export default function Amplifier({ windowId }: AppComponentProps) {
             <button
               type="button"
               className={styles.toggle}
-              aria-label={t('amplifier.skinLabel', {
-                skin: t(`amplifier.skin.${s.skin}`),
-              })}
+              aria-label={withShown(
+                t('amplifier.skinLabel', {
+                  skin: t(`amplifier.skin.${s.skin}`),
+                }),
+                t('amplifier.shortSkin'),
+              )}
               onClick={s.cycleSkin}
             >
               {t('amplifier.shortSkin')}

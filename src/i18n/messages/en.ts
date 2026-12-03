@@ -17,7 +17,7 @@ export const en = {
   /** Language pickers: login screen, Regional and Language Options, tray badge. */
   language: {
     pickerLabel: 'Language / Sprache',
-    trayLabel: 'Input language: {language}',
+    trayLabel: 'Input language: {language}, {code}',
     trayMenu: 'Input language',
     regional: {
       tab: 'Languages',

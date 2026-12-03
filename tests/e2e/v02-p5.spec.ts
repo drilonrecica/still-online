@@ -32,7 +32,7 @@ test('P5: Amplifier skins cycle, EQ preset applies, windowshade toggles', async 
   await amp.getByRole('button', { name: /^Skin:/ }).click();
   await expect(amp).toHaveAttribute('data-skin', 'bubblegum');
 
-  await amp.getByRole('button', { name: 'Equalizer', exact: true }).click();
+  await amp.getByRole('button', { name: 'Equalizer, EQ', exact: true }).click();
   await amp.getByTestId('equalizer').getByLabel('Presets').selectOption('Rock');
 
   const full = (await amp.boundingBox())?.height ?? 0;

@@ -34,7 +34,7 @@ test('tray badge and Regional app switch the language live', async ({
   await badge.click();
   await page.getByRole('menuitemradio', { name: 'Deutsch' }).click();
   await expect(badge).toHaveText('DE');
-  await expect(badge).toHaveAccessibleName('Eingabesprache: Deutsch');
+  await expect(badge).toHaveAccessibleName('Eingabesprache: Deutsch, DE');
   await page.reload();
   await page.getByTestId('boot-screen').click();
   await expect(page.getByRole('radio', { name: 'Deutsch' })).toBeChecked();

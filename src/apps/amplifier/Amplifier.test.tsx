@@ -67,12 +67,12 @@ describe('Amplifier', () => {
 
   it('shows elapsed time, toggles to remaining, and the marquee text', async () => {
     renderAmp();
-    expect(screen.getByLabelText('Time elapsed').textContent).toBe('1:05');
+    expect(screen.getByLabelText(/^Time elapsed,/).textContent).toBe('1:05');
     expect(screen.getByTestId('marquee').textContent).toBe(
       '1. Band - Song (3:07)',
     );
-    await userEvent.click(screen.getByLabelText('Time elapsed'));
-    expect(screen.getByLabelText('Time remaining').textContent).toBe('-2:02');
+    await userEvent.click(screen.getByLabelText(/^Time elapsed,/));
+    expect(screen.getByLabelText(/^Time remaining,/).textContent).toBe('-2:02');
   });
 
   it('transport and toggle buttons call the store', async () => {
@@ -83,8 +83,8 @@ describe('Amplifier', () => {
       ['Pause', a.pause],
       ['Stop', a.stop],
       ['Next', a.next],
-      ['Shuffle', a.toggleShuffle],
-      ['Repeat: off', a.cycleRepeat],
+      ['Shuffle, SHUF', a.toggleShuffle],
+      ['Repeat: off, REP', a.cycleRepeat],
     ] as const) {
       await userEvent.click(screen.getByRole('button', { name }));
       expect(fn).toHaveBeenCalledTimes(1);
@@ -130,7 +130,7 @@ describe('Amplifier', () => {
     it('toggles with PL and shows durations and total', async () => {
       renderAmp({ playlist: tracks });
       expect(screen.queryByTestId('playlist')).toBeNull();
-      const pl = screen.getByRole('button', { name: 'Playlist' });
+      const pl = screen.getByRole('button', { name: 'Playlist, PL' });
       await userEvent.click(pl);
       expect(pl.getAttribute('aria-pressed')).toBe('true');
       const rows = screen.getAllByRole('option');
@@ -145,7 +145,9 @@ describe('Amplifier', () => {
 
     it('highlights the current track and follows changes', async () => {
       renderAmp({ playlist: tracks, index: 0 });
-      await userEvent.click(screen.getByRole('button', { name: 'Playlist' }));
+      await userEvent.click(
+        screen.getByRole('button', { name: 'Playlist, PL' }),
+      );
       const sel = () =>
         screen
           .getAllByRole('option')
@@ -158,7 +160,9 @@ describe('Amplifier', () => {
     it('double-click and Enter play that track', async () => {
       const playIndex = vi.fn();
       renderAmp({ playlist: tracks, playIndex });
-      await userEvent.click(screen.getByRole('button', { name: 'Playlist' }));
+      await userEvent.click(
+        screen.getByRole('button', { name: 'Playlist, PL' }),
+      );
       const rows = screen.getAllByRole('option');
       await userEvent.dblClick(rows[1] as HTMLElement);
       expect(playIndex).toHaveBeenLastCalledWith(1);
@@ -170,7 +174,9 @@ describe('Amplifier', () => {
     it('Del removes the row and Ctrl+Down reorders', async () => {
       const three = [...tracks, { ...track, id: 't2', title: 'Third' }];
       renderAmp({ playlist: three, index: -1 });
-      await userEvent.click(screen.getByRole('button', { name: 'Playlist' }));
+      await userEvent.click(
+        screen.getByRole('button', { name: 'Playlist, PL' }),
+      );
       const ids = () => useAmplifierStore.getState().playlist.map((t) => t.id);
       screen.getAllByRole('option')[0]?.focus();
       await userEvent.keyboard('{Control>}{ArrowDown}{/Control}');
@@ -183,7 +189,9 @@ describe('Amplifier', () => {
       const three = [...tracks, { ...track, id: 't2', title: 'Third' }];
       const playIndex = vi.fn();
       renderAmp({ playlist: three, index: -1, playIndex });
-      await userEvent.click(screen.getByRole('button', { name: 'Playlist' }));
+      await userEvent.click(
+        screen.getByRole('button', { name: 'Playlist, PL' }),
+      );
       const ids = () => useAmplifierStore.getState().playlist.map((t) => t.id);
       vi.useFakeTimers();
       const longPress = (row: number) => {
@@ -232,7 +240,9 @@ describe('Amplifier', () => {
 
     it('ADD ▸ Shipped tracks adds a track', async () => {
       renderAmp({ playlist: [track], index: -1 });
-      await userEvent.click(screen.getByRole('button', { name: 'Playlist' }));
+      await userEvent.click(
+        screen.getByRole('button', { name: 'Playlist, PL' }),
+      );
       await userEvent.click(screen.getByRole('button', { name: 'ADD ▸' }));
       await userEvent.click(
         screen.getByRole('menuitem', { name: 'Shipped tracks…' }),
@@ -263,7 +273,9 @@ describe('Amplifier', () => {
 
       it('fails with a buffer underrun, then at 89%', async () => {
         renderAmp({ playlist: [track] });
-        await userEvent.click(screen.getByRole('button', { name: 'Playlist' }));
+        await userEvent.click(
+          screen.getByRole('button', { name: 'Playlist, PL' }),
+        );
         await burn();
         expect(screen.getByRole('progressbar').getAttribute('value')).toBe(
           '37',
@@ -372,16 +384,20 @@ describe('Amplifier equalizer panel', () => {
   it('EQ and playlist heights stack and survive the windowshade', async () => {
     const { lastHeight } = await withWindow();
     renderAmp();
-    await userEvent.click(screen.getByRole('button', { name: 'Equalizer' }));
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Equalizer, EQ' }),
+    );
     expect(screen.getByTestId('equalizer')).toBeTruthy();
     expect(lastHeight()).toBe(116 + 96);
-    await userEvent.click(screen.getByRole('button', { name: 'Playlist' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Playlist, PL' }));
     expect(lastHeight()).toBe(116 + 96 + 160);
     fireEvent.doubleClick(screen.getByTestId('titlebar'));
     expect(lastHeight()).toBe(14);
     fireEvent.doubleClick(screen.getByTestId('titlebar'));
     expect(lastHeight()).toBe(116 + 96 + 160);
-    await userEvent.click(screen.getByRole('button', { name: 'Equalizer' }));
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Equalizer, EQ' }),
+    );
     expect(lastHeight()).toBe(116 + 160);
     expect(screen.queryByTestId('equalizer')).toBeNull();
   });
@@ -394,7 +410,9 @@ describe('Amplifier equalizer panel', () => {
       }),
     );
     renderAmp();
-    await userEvent.click(screen.getByRole('button', { name: 'Equalizer' }));
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Equalizer, EQ' }),
+    );
 
     const on = screen.getByRole('button', { name: 'Equalizer on' });
     expect(on.getAttribute('aria-pressed')).toBe('false');

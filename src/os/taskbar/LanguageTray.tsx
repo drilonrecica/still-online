@@ -26,7 +26,10 @@ export function LanguageTray() {
     return () => window.removeEventListener('pointerdown', onDown);
   }, [open]);
 
-  const label = t('language.trayLabel', { language: LOCALE_NAMES[locale] });
+  const label = t('language.trayLabel', {
+    language: LOCALE_NAMES[locale],
+    code: locale.toUpperCase(),
+  });
 
   return (
     <div className={styles.net} ref={rootRef}>

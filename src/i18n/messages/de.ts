@@ -15,7 +15,7 @@ export const de: Messages = {
   defaults: DEFAULTS.de,
   language: {
     pickerLabel: 'Language / Sprache',
-    trayLabel: 'Eingabesprache: {language}',
+    trayLabel: 'Eingabesprache: {language}, {code}',
     trayMenu: 'Eingabesprache',
     regional: {
       tab: 'Sprachen',
